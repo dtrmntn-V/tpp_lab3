@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 3: Варіант 2 (Відпочинок)</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background-color: #f0f8ff; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; }
+        textarea { width: 100%; height: 100px; font-size: 16px; margin-bottom: 10px; border: 2px solid #ccc; border-radius: 5px; font-family: monospace; padding: 10px; box-sizing: border-box;}
+        button { padding: 12px 24px; font-size: 16px; background: #28a745; color: white; border: none; cursor: pointer; border-radius: 5px; transition: background 0.3s;}
+        button:hover { background: #218838; }
+
+        /* Стилі для блоків з підказками */
+        code { background-color: #eee; padding: 2px 6px; border-radius: 3px; color: #d63384; font-family: monospace; }
+        .schema-box { background: #fff3cd; padding: 15px; border-radius: 5px; margin-bottom: 15px; border-left: 5px solid #ffc107; }
+        .example-box { background: #e9ecef; padding: 15px; border-radius: 5px; margin-bottom: 20px; border-left: 5px solid #6c757d; }
+        ul { margin-top: 5px; margin-bottom: 5px; }
+        li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Варіант 2: Відпочинок </h1>
+
+    <div class="schema-box">
+        <strong>Структура бази даних:</strong>
+        <ul>
+            <li><b>country</b> (<code>id</code>, <code>name</code>) — <i>Корінь дерева</i></li>
+            <li><b>resort</b> (<code>id</code>, <code>name</code>, <code>country_id</code>) — <i>1-й рівень (посилається на id країни)</i></li>
+            <li><b>hotel</b> (<code>id</code>, <code>name</code>, <code>resort_id</code>) — <i>2-й рівень (посилається на id курорту)</i></li>
+        </ul>
+    </div>
+
+    <div class="example-box">
+        <strong>Приклади команд:</strong>
+        <ul>
+            <li>
+                <b>Перегляд дерева:</b><br>
+                <code>SELECT c.name as Country, r.name as Resort, h.name as Hotel FROM country c JOIN resort r ON c.id=r.country_id JOIN hotel h ON r.id=h.resort_id</code>
+            </li>
+            <li>
+                <b>Додавання:</b><br>
+                1. <code>insert country (name='Італія')</code><br>
+                2. <code>insert resort (name='Ріміні', country_id='4')</code> <i>(де 4 - це id країни)</i><br>
+                3. <code>insert hotel (name='Grand Hotel', resort_id='7')</code> <i>(де 7 - це id курорту)</i>
+            </li>
+            <li>
+                <b>Видалення:</b><br>
+                <code>delete hotel id='5'</code> або <code>delete resort id='2'</code>
+            </li>
+        </ul>
+    </div>
+
+    <form action="/execute" method="post">
+        <label><b>Введіть SQL команду або команду insert/delete:</b></label><br>
+        <textarea name="query" placeholder="Наприклад: insert country (name='Spain')"></textarea><br>
+        <button type="submit">Виконати запит</button>
+    </form>
+</div>
+</body>
+</html>
